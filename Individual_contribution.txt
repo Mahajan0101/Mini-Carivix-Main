@@ -1,0 +1,242 @@
+MINI CARIVIX - INDIVIDUAL CONTRIBUTIONS
+
+1. PRAVEEN RAPULA
+   Role: Project Initiator & Frontend Foundation
+Praveen played a crucial role at the very beginning of the project by setting up the initial file structure that became the foundation for everything built afterward. While the rest of the team was still aligning on the application’s goals and direction, he took the initiative to create an organized folder layout that gave everyone a clear starting point. This step often goes unnoticed, but it makes a major impact without a clean structure in place, early development can quickly become chaotic.
+Along with this setup, Praveen also put together the first set of static web pages that formed the basic framework of Mini Carivix, including the landing page layout and the initial shells for sections like About, Features, and Pricing. These early pages didn’t have dynamic functionality yet, but they provided the visual and structural blueprint that the rest of the team later expanded and refined.
+By configuring the project with Vite and React from the start, Praveen ensured smooth onboarding for others and prevented many setup-related issues. His early efforts gave the team a solid foundation and clear direction, making him the one who truly kick-started the entire development process.
+BASIC FILE STRUCTURE (Basic Frontend Foundation):
+
+Root Level:
+  - index.html                    # Main HTML entry point
+  - package.json                  # Node.js dependencies and scripts
+  - package-lock.json             # Locked dependency versions
+  - vite.config.ts                # Vite build configuration
+  - tsconfig.json                 # TypeScript configuration (base)
+  - tsconfig.app.json             # TypeScript config for app
+  - tsconfig.node.json            # TypeScript config for Node
+  - tailwind.config.js            # Tailwind CSS configuration
+  - postcss.config.js             # PostCSS configuration
+  - eslint.config.js              # ESLint linting rules
+  - .gitignore                    # Git ignore patterns
+  - .env.example                  # Environment variable template
+  - README.md                     # Project documentation
+
+public/
+  - logo.png                      # Application logo asset
+
+src/
+  - main.tsx                      # React application entry point
+  - App.tsx                       # Root React component with routing
+  - index.css                     # Global styles and Tailwind imports
+  - vite-env.d.ts                 # Vite environment type definitions
+  
+  src/pages/                      # Static page components (initial shells)
+    - Home.tsx                    # Landing/home page (basic structure)
+    - About.tsx                   # About page (static content)
+    - Features.tsx                # Features page (static content)
+    - Pricing.tsx                 # Pricing page (static content)
+    - Login.tsx                   # Login page (basic form shell)
+    - Signup.tsx                  # Signup page (basic form shell)
+    - ForgotPassword.tsx          # Password recovery page shell
+    - Profile.tsx                 # User profile page shell
+    - Documentation.tsx           # Documentation page shell
+    - LoginHistory.tsx            # Login history page shell
+  
+  src/components/                 # Reusable UI components (basic versions)
+    - Navigation.tsx              # Navigation bar component
+    - LandingSections.tsx         # Landing page section components
+    - AIVisualization.tsx         # Placeholder for AI visualization
+  
+  src/assets/                     # Static assets
+    - ai-analysis.png             # AI analysis illustration
+  
+  src/lib/                        # Utility libraries (basic setup)
+    - supabase.ts                 # Supabase client initialization (stub)
+  
+  src/services/                   # Service layer (empty stubs)
+    - authService.ts              # Authentication service (placeholder)
+    - userService.ts              # User service (placeholder)
+    - chatService.ts              # Chat service (placeholder)
+    - aiService.ts                # AI service (placeholder)
+
+node_modules/                     # Installed npm packages (auto-generated)
+
+2. KARTHIK MAHAJAN
+   Role: Core Developer — UI, Backend Integration, Database connection
+Karthik took the project far beyond its initial structure and became one of the main driving forces behind its growth. While Praveen set up the foundation, Karthik expanded it into a polished, professional, and fully interactive application. He completely redesigned the user interface with a modern look, introducing clean layouts, dynamic elements, and theme-based styling that gave Mini Carivix its unique visual identity. Every major page from the Home interface to the Profile, Login, Signup, Documentation, and Login History was built and refined by him, along with all the interactive components and behaviors users interact with daily.
+Beyond the visuals, Karthik played a key role in connecting the frontend to the backend. He created the service layer that sends data to the backend’s /analyze endpoint and then transformed the returned results into the required chart_data and related formats. He also structured the logic inside Home.tsx to properly interpret these responses and pass them to the visualization system. His work on the chart rendering component ensured that the correct chart type was displayed consistently across various themes and scenarios. This seamless communication between layers is what made the system feel smooth, responsive, and reliable.
+Karthik also handled the integration between the frontend, backend, and database. He validated API endpoints, ensured stable data flow, and confirmed that information was stored, retrieved, and displayed correctly. Whether it was maintaining theme-based color schemes, fixing cross-layer bugs, or improving user experience, he continuously pushed the project forward. His contribution combined design, development, and system-level problem-solving, making him essential to the project’s overall success. Without his attention to detail and commitment across multiple layers, Mini Carivix would not have achieved the level of functionality and polish it has today.
+
+COMPLETE FILE STRUCTURE (Full Stack with Backend):
+
+FRONTEND (Enhanced & Fully Functional):
+
+Root Level:
+  - index.html                    # Main HTML entry point
+  - package.json                  # Node.js dependencies (React, Recharts, etc.)
+  - package-lock.json             # Locked dependency versions
+  - vite.config.ts                # Vite build configuration with proxy setup
+  - tsconfig.json                 # TypeScript configuration (base)
+  - tsconfig.app.json             # TypeScript config for app
+  - tsconfig.node.json            # TypeScript config for Node
+  - tailwind.config.js            # Tailwind CSS with custom theme colors
+  - postcss.config.js             # PostCSS configuration
+  - eslint.config.js              # ESLint linting rules
+  - .gitignore                    # Git ignore patterns
+  - .env                          # Environment variables (Supabase keys)
+  - .env.example                  # Environment variable template
+  - README.md                     # Project documentation
+  - mini_carivix.md               # Additional project documentation
+
+public/
+  - logo.png                      # Application logo
+
+src/
+  - main.tsx                      # React entry point with routing
+  - App.tsx                       # Root component with React Router
+  - index.css                     # Global styles with dark/light theme
+  - vite-env.d.ts                 # Vite type definitions
+  - MAIN LOGO.png                 # Main logo asset
+  
+  src/pages/                      # Fully functional dynamic pages
+    - Home.tsx                    # Main chat interface with AI visualization
+                                  #   - Chat sidebar with create/rename/delete
+                                  #   - Message area with user/AI messages
+                                  #   - Universal chart data transformer (20+ types)
+                                  #   - Voice input integration
+                                  #   - File upload handling
+                                  #   - Auto-scroll behavior
+                                  #   - Theme detection with MutationObserver
+                                  #   - Intelligent chat auto-naming
+    - Profile.tsx                 # User profile with avatar, email, stats
+    - Login.tsx                   # Login form with Supabase auth
+    - Signup.tsx                  # Signup form with validation
+    - ForgotPassword.tsx          # Password recovery flow
+    - LoginHistory.tsx            # Login history table from database
+    - About.tsx                   # About page with team info
+    - Features.tsx                # Features showcase page
+    - Pricing.tsx                 # Pricing plans page
+    - Documentation.tsx           # API and usage documentation
+  
+  src/components/                 # Polished reusable components
+    - Navigation.tsx              # Navigation bar with auth state
+    - LandingSections.tsx         # Landing page sections
+    - AIVisualization.tsx         # Universal chart renderer
+                                  #   - Supports 20+ chart types
+                                  #   - Bar, Line, Pie, Area, Scatter
+                                  #   - Heatmap, Treemap, Radar, Funnel
+                                  #   - KPI Gauge, Composed charts
+                                  #   - Dynamic theme-aware styling
+  
+  src/services/                   # Complete service layer
+    - aiService.ts                # AI backend integration
+                                  #   - Sends queries to /analyze endpoint
+                                  #   - Processes AI response (chart + analysis)
+                                  #   - Error handling and retries
+    - authService.ts              # Supabase authentication service
+    - userService.ts              # User profile management
+    - chatService.ts              # Chat CRUD operations with Supabase
+  
+  src/lib/
+    - supabase.ts                 # Supabase client configuration
+  
+  src/assets/
+    - ai-analysis.png             # AI illustration
+
+dist/                             # Production build output (generated)
+node_modules/                     # npm packages
+
+
+BACKEND (Python FastAPI):
+
+virtual_assistant/
+  - api.py                        # FastAPI application entry point
+                                  #   - /analyze endpoint for AI queries
+                                  #   - CORS configuration
+                                  #   - Request/response handling
+  - pipeline.py                   # Main AI pipeline orchestrator
+                                  #   - Integrates all AI components
+                                  #   - Intent classification
+                                  #   - NER extraction
+                                  #   - Visualization generation
+                                  #   - LLM analysis
+  
+  - requirements.txt              # Python dependencies
+                                  #   - fastapi, uvicorn
+                                  #   - pandas, numpy, scikit-learn
+                                  #   - spacy, transformers
+                                  #   - plotly, seaborn
+  
+  - business_dataset_cleaned_1500_rows1.csv  # Training/analysis dataset
+  
+  - asr.py                        # Automatic Speech Recognition (stub)
+  - tts.py                        # Text-to-Speech (stub)
+  - ner.py                        # Named Entity Recognition
+  - accuracy.py                   # Model accuracy evaluation
+  
+  virtual_assistant/models/
+    - intent_classifier.py        # Intent classification model
+                                  #   - Classifies user query intent
+                                  #   - Trained on business queries
+  
+  virtual_assistant/artifacts/
+    - intent_classifier.pkl       # Trained intent model
+    - unified_model.pkl           # Unified ML model
+  
+  virtual_assistant/insights/
+    - insights.py                 # Business insights generation
+                                  #   - Statistical analysis
+                                  #   - Trend detection
+                                  #   - Anomaly identification
+  
+  virtual_assistant/visualization/
+    - viz_generator.py            # Chart generation engine
+                                  #   - Creates visualizations from data
+                                  #   - Supports multiple chart types
+    - viz_generator_enhanced.py   # Enhanced visualization generator
+    - viz_selector.py             # Selects appropriate chart type
+    - viz_catalog.py              # Catalog of available visualizations
+    - viz_explainer.py            # Explains visualization choices
+  
+  - rag_llm.py                    # RAG + LLM integration
+                                  #   - Groq API integration
+                                  #   - Context-aware responses
+                                  #   - Analysis text generation
+3. VENKAT SAI
+   Role: Database & Backend Support, Resource Gathering
+
+Venkat Sai played a steady and essential supporting role in the project, especially in the areas where the backend and database needed to come together. While Praveen set the structure and Karthik built the interface and major logic, Venkat focused on making sure that the system’s foundation, the database and backend connectivity worked smoothly. He helped design and validate the Supabase schema, ensuring that the chats, messages, and login history tables were properly created, connected, and ready for real data flow. His work involved repeatedly testing whether information was being stored and retrieved correctly, checking the Supabase dashboard, and confirming that the frontend could access the database without issues.
+Alongside the database work, Venkat also supported the backend integration efforts. He tested the FastAPI /analyze endpoint to ensure it was reachable, returning the expected structure, and communicating properly with the frontend’s service layer. By running different input cases and checking how the system behaved end-to-end, he helped identify inconsistencies and supported Karthik in fine-tuning the data transformation logic used to generate visualizations and chart data. His testing and debugging across layers made the connection between frontend, backend, and database more stable and reliable.
+Beyond the system integration itself, Venkat took responsibility for collecting and organizing the essential resources the project needed. This included gathering the cleaned business dataset, documenting setup steps, managing dependency lists, and preparing clear guides so the team could work without confusion. His role acted as the glue that held the different parts of the system together ensuring the backend, database, and resources were all aligned and ready for use. Without his consistent support in these foundational areas, the project would not have achieved the smooth end-to-end functionality.
+
+DATABASE LAYER (Supabase):
+
+Supabase Tables Structure:
+
+1. chats table
+   - id (uuid, primary key)
+   - user_id (uuid, foreign key to auth.users)
+   - title (text)
+   - created_at (timestamp)
+   - updated_at (timestamp)
+   Purpose: Stores chat sessions for each user
+
+2. messages table
+   - id (uuid, primary key)
+   - chat_id (uuid, foreign key to chats)
+   - role (text: 'user' or 'assistant')
+   - content (text)
+   - chart_data (jsonb, nullable)
+   - chart_type (text, nullable)
+   - created_at (timestamp)
+   Purpose: Stores individual messages within chats
+
+3. login_history table
+   - id (uuid, primary key)
+   - user_id (uuid, foreign key to auth.users)
+   - login_time (timestamp)
+   - ip_address (text, nullable)
+   - user_agent (text, nullable)
+   - location (text, nullable)
+   Purpose: Tracks user login events for security
