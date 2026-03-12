@@ -1,0 +1,37 @@
+{
+    "model_name": "GradientBoostingClassifier",
+    "accuracy": 0.9655758606034849,
+    "classification_report": {
+        "0": {
+            "precision": 0.9080459770114943,
+            "recall": 0.9367588932806324,
+            "f1-score": 0.9221789883268483,
+            "support": 253.0
+        },
+        "1": {
+            "precision": 0.5,
+            "recall": 0.07575757575757576,
+            "f1-score": 0.13157894736842105,
+            "support": 66.0
+        },
+        "2": {
+            "precision": 0.9750240153698367,
+            "recall": 0.9980334316617503,
+            "f1-score": 0.9863945578231292,
+            "support": 2034.0
+        },
+        "accuracy": 0.9655758606034849,
+        "macro avg": {
+            "precision": 0.7943566641271104,
+            "recall": 0.6701833002333194,
+            "f1-score": 0.6800508311727995,
+            "support": 2353.0
+        },
+        "weighted avg": {
+            "precision": 0.9544982913073335,
+            "recall": 0.9655758606034849,
+            "f1-score": 0.9555129728794106,
+            "support": 2353.0
+        }
+    }
+}

@@ -15,12 +15,13 @@ interface AIVisualizationProps {
     type: string;
     title: string;
     explanation: string;
+    image_base64?: string | null; // Added
     onTitleChange?: (newTitle: string) => void;
 }
 
 const COLORS = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
 
-const AIVisualization: React.FC<AIVisualizationProps> = ({ data, type, title, explanation, onTitleChange }) => {
+const AIVisualization: React.FC<AIVisualizationProps> = ({ data, type, title, explanation, image_base64, onTitleChange }) => {
     const chartRef = useRef<HTMLDivElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const [isEditingTitle, setIsEditingTitle] = useState(false);
@@ -37,7 +38,15 @@ const AIVisualization: React.FC<AIVisualizationProps> = ({ data, type, title, ex
     const downloadImage = async () => {
         if (chartRef.current === null) return;
         try {
-            const dataUrl = await toPng(chartRef.current, { cacheBust: true, backgroundColor: '#0f172a' });
+            const filter = (node: HTMLElement) => {
+                if (node?.classList?.contains('exclude-from-download')) return false;
+                return true;
+            };
+            const dataUrl = await toPng(chartRef.current, { 
+                cacheBust: true, 
+                backgroundColor: '#0f172a',
+                filter 
+            });
             const link = document.createElement('a');
             link.download = `carivix-intelligence-${Date.now()}.png`;
             link.href = dataUrl;
@@ -298,7 +307,7 @@ const AIVisualization: React.FC<AIVisualizationProps> = ({ data, type, title, ex
                         </div>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="flex gap-2 exclude-from-download">
                         <button
                             onClick={toggleSpeech}
                             className={`p-2.5 rounded-xl transition-all ${isPlaying ? 'bg-red-500/20 text-red-400 border-red-500/30' : 'bg-slate-800 text-slate-300 border-slate-700'} border hover:scale-105 active:scale-95`}
@@ -317,7 +326,15 @@ const AIVisualization: React.FC<AIVisualizationProps> = ({ data, type, title, ex
                 </div>
 
                 {/* Chart View */}
-                {type.toLowerCase() === 'dashboard' || type.toLowerCase() === 'mini_charts' || type.toLowerCase() === 'scorecard' ? (
+                {image_base64 ? (
+                    <div className="w-full mb-8 relative flex justify-center items-center p-2 bg-slate-950/50 rounded-xl border border-slate-700/30 overflow-hidden">
+                        <img 
+                            src={`data:image/png;base64,${image_base64}`} 
+                            alt="AI Visualization" 
+                            className="max-w-full h-auto rounded-lg shadow-xl animate-in zoom-in-95 duration-500" 
+                        />
+                    </div>
+                ) : type.toLowerCase() === 'dashboard' || type.toLowerCase() === 'mini_charts' || type.toLowerCase() === 'scorecard' ? (
                     <div className="w-full mb-8 relative">
                         {renderChart()}
                     </div>

@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:backend": "cd backend_module && ./.venv/bin/python3 run_all.py api",
+    "train:backend": "cd backend_module && ./.venv/bin/python3 run_all.py train",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -15,9 +17,11 @@
     "axios": "^1.13.4",
     "canvas-confetti": "^1.9.4",
     "html-to-image": "^1.11.13",
+    "i18next": "^25.8.18",
     "lucide-react": "^0.344.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-i18next": "^16.5.8",
     "recharts": "^3.7.0"
   },
   "devDependencies": {

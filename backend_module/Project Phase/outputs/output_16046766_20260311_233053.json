@@ -1,0 +1,531 @@
+{
+    "intent": "Predict",
+    "entities": {
+        "columns": [
+            "age",
+            "monthly_income",
+            "gender"
+        ],
+        "aggregations": [
+            "mean"
+        ],
+        "filters": []
+    },
+    "visualization": "Bar Chart",
+    "summary": "\ud83d\udd2e PREDICTION for Age:\n   \u2022 Current Average: 48.72\n   \u2022 Standard Deviation: 17.90\n   \u2022 Trend Slope: -0.0001 per period\n   \u2022 Predicted Value (3 periods): 34.00\n   \u2022 Expected Trend: Downward\n   \u2022 Visualization: Bar Chart",
+    "data": [
+        {
+            "age": 56,
+            "monthly_income": 221111,
+            "gender": "Other"
+        },
+        {
+            "age": 69,
+            "monthly_income": 96029,
+            "gender": "Male"
+        },
+        {
+            "age": 46,
+            "monthly_income": 19055,
+            "gender": "Female"
+        },
+        {
+            "age": 32,
+            "monthly_income": 53170,
+            "gender": "Female"
+        },
+        {
+            "age": 60,
+            "monthly_income": 244016,
+            "gender": "Male"
+        },
+        {
+            "age": 25,
+            "monthly_income": 114976,
+            "gender": "Other"
+        },
+        {
+            "age": 78,
+            "monthly_income": 43251,
+            "gender": "Other"
+        },
+        {
+            "age": 38,
+            "monthly_income": 150604,
+            "gender": "Other"
+        },
+        {
+            "age": 56,
+            "monthly_income": 150996,
+            "gender": "Female"
+        },
+        {
+            "age": 75,
+            "monthly_income": 63037,
+            "gender": "Female"
+        },
+        {
+            "age": 36,
+            "monthly_income": 224154,
+            "gender": "Male"
+        },
+        {
+            "age": 40,
+            "monthly_income": 107115,
+            "gender": "Female"
+        },
+        {
+            "age": 28,
+            "monthly_income": 217693,
+            "gender": "Other"
+        },
+        {
+            "age": 28,
+            "monthly_income": 92926,
+            "gender": "Male"
+        },
+        {
+            "age": 41,
+            "monthly_income": 224888,
+            "gender": "Male"
+        },
+        {
+            "age": 70,
+            "monthly_income": 235726,
+            "gender": "Male"
+        },
+        {
+            "age": 53,
+            "monthly_income": 85400,
+            "gender": "Other"
+        },
+        {
+            "age": 57,
+            "monthly_income": 114525,
+            "gender": "Female"
+        },
+        {
+            "age": 41,
+            "monthly_income": 116164,
+            "gender": "Female"
+        },
+        {
+            "age": 20,
+            "monthly_income": 238457,
+            "gender": "Other"
+        },
+        {
+            "age": 39,
+            "monthly_income": 239174,
+            "gender": "Male"
+        },
+        {
+            "age": 70,
+            "monthly_income": 156774,
+            "gender": "Other"
+        },
+        {
+            "age": 19,
+            "monthly_income": 121732,
+            "gender": "Female"
+        },
+        {
+            "age": 41,
+            "monthly_income": 30385,
+            "gender": "Other"
+        },
+        {
+            "age": 61,
+            "monthly_income": 24336,
+            "gender": "Female"
+        },
+        {
+            "age": 47,
+            "monthly_income": 80421,
+            "gender": "Male"
+        },
+        {
+            "age": 55,
+            "monthly_income": 177297,
+            "gender": "Other"
+        },
+        {
+            "age": 19,
+            "monthly_income": 51021,
+            "gender": "Male"
+        },
+        {
+            "age": 77,
+            "monthly_income": 149854,
+            "gender": "Female"
+        },
+        {
+            "age": 38,
+            "monthly_income": 234949,
+            "gender": "Other"
+        },
+        {
+            "age": 50,
+            "monthly_income": 132369,
+            "gender": "Male"
+        },
+        {
+            "age": 29,
+            "monthly_income": 235702,
+            "gender": "Female"
+        },
+        {
+            "age": 75,
+            "monthly_income": 64111,
+            "gender": "Female"
+        },
+        {
+            "age": 39,
+            "monthly_income": 104402,
+            "gender": "Female"
+        },
+        {
+            "age": 78,
+            "monthly_income": 134774,
+            "gender": "Male"
+        },
+        {
+            "age": 61,
+            "monthly_income": 230657,
+            "gender": "Other"
+        },
+        {
+            "age": 42,
+            "monthly_income": 57719,
+            "gender": "Female"
+        },
+        {
+            "age": 66,
+            "monthly_income": 242600,
+            "gender": "Female"
+        },
+        {
+            "age": 44,
+            "monthly_income": 195109,
+            "gender": "Female"
+        },
+        {
+            "age": 76,
+            "monthly_income": 226175,
+            "gender": "Female"
+        },
+        {
+            "age": 59,
+            "monthly_income": 140695,
+            "gender": "Other"
+        },
+        {
+            "age": 45,
+            "monthly_income": 149585,
+            "gender": "Male"
+        },
+        {
+            "age": 77,
+            "monthly_income": 159407,
+            "gender": "Other"
+        },
+        {
+            "age": 33,
+            "monthly_income": 190212,
+            "gender": "Male"
+        },
+        {
+            "age": 32,
+            "monthly_income": 119126,
+            "gender": "Female"
+        },
+        {
+            "age": 79,
+            "monthly_income": 226445,
+            "gender": "Other"
+        },
+        {
+            "age": 79,
+            "monthly_income": 92658,
+            "gender": "Other"
+        },
+        {
+            "age": 64,
+            "monthly_income": 180912,
+            "gender": "Other"
+        },
+        {
+            "age": 79,
+            "monthly_income": 46007,
+            "gender": "Female"
+        },
+        {
+            "age": 68,
+            "monthly_income": 203019,
+            "gender": "Female"
+        },
+        {
+            "age": 61,
+            "monthly_income": 121833,
+            "gender": "Male"
+        },
+        {
+            "age": 72,
+            "monthly_income": 133637,
+            "gender": "Other"
+        },
+        {
+            "age": 69,
+            "monthly_income": 135721,
+            "gender": "Female"
+        },
+        {
+            "age": 74,
+            "monthly_income": 108220,
+            "gender": "Other"
+        },
+        {
+            "age": 20,
+            "monthly_income": 41393,
+            "gender": "Other"
+        },
+        {
+            "age": 54,
+            "monthly_income": 72480,
+            "gender": "Other"
+        },
+        {
+            "age": 68,
+            "monthly_income": 132243,
+            "gender": "Male"
+        },
+        {
+            "age": 24,
+            "monthly_income": 103290,
+            "gender": "Other"
+        },
+        {
+            "age": 38,
+            "monthly_income": 232407,
+            "gender": "Male"
+        },
+        {
+            "age": 26,
+            "monthly_income": 119263,
+            "gender": "Other"
+        },
+        {
+            "age": 56,
+            "monthly_income": 155179,
+            "gender": "Female"
+        },
+        {
+            "age": 35,
+            "monthly_income": 20993,
+            "gender": "Male"
+        },
+        {
+            "age": 21,
+            "monthly_income": 242413,
+            "gender": "Female"
+        },
+        {
+            "age": 42,
+            "monthly_income": 108650,
+            "gender": "Other"
+        },
+        {
+            "age": 77,
+            "monthly_income": 249397,
+            "gender": "Female"
+        },
+        {
+            "age": 31,
+            "monthly_income": 132595,
+            "gender": "Male"
+        },
+        {
+            "age": 67,
+            "monthly_income": 67066,
+            "gender": "Female"
+        },
+        {
+            "age": 75,
+            "monthly_income": 126850,
+            "gender": "Male"
+        },
+        {
+            "age": 26,
+            "monthly_income": 57942,
+            "gender": "Male"
+        },
+        {
+            "age": 43,
+            "monthly_income": 31138,
+            "gender": "Other"
+        },
+        {
+            "age": 70,
+            "monthly_income": 133558,
+            "gender": "Other"
+        },
+        {
+            "age": 19,
+            "monthly_income": 190599,
+            "gender": "Male"
+        },
+        {
+            "age": 37,
+            "monthly_income": 24190,
+            "gender": "Female"
+        },
+        {
+            "age": 45,
+            "monthly_income": 107259,
+            "gender": "Female"
+        },
+        {
+            "age": 64,
+            "monthly_income": 93422,
+            "gender": "Other"
+        },
+        {
+            "age": 24,
+            "monthly_income": 97315,
+            "gender": "Male"
+        },
+        {
+            "age": 61,
+            "monthly_income": 239782,
+            "gender": "Male"
+        },
+        {
+            "age": 78,
+            "monthly_income": 44086,
+            "gender": "Other"
+        },
+        {
+            "age": 25,
+            "monthly_income": 163394,
+            "gender": "Male"
+        },
+        {
+            "age": 64,
+            "monthly_income": 140604,
+            "gender": "Other"
+        },
+        {
+            "age": 52,
+            "monthly_income": 115814,
+            "gender": "Female"
+        },
+        {
+            "age": 31,
+            "monthly_income": 134324,
+            "gender": "Female"
+        },
+        {
+            "age": 34,
+            "monthly_income": 229641,
+            "gender": "Male"
+        },
+        {
+            "age": 53,
+            "monthly_income": 231682,
+            "gender": "Male"
+        },
+        {
+            "age": 67,
+            "monthly_income": 143921,
+            "gender": "Female"
+        },
+        {
+            "age": 57,
+            "monthly_income": 18435,
+            "gender": "Female"
+        },
+        {
+            "age": 21,
+            "monthly_income": 116505,
+            "gender": "Female"
+        },
+        {
+            "age": 19,
+            "monthly_income": 68331,
+            "gender": "Female"
+        },
+        {
+            "age": 79,
+            "monthly_income": 175014,
+            "gender": "Male"
+        },
+        {
+            "age": 23,
+            "monthly_income": 205707,
+            "gender": "Other"
+        },
+        {
+            "age": 71,
+            "monthly_income": 175131,
+            "gender": "Other"
+        },
+        {
+            "age": 59,
+            "monthly_income": 203629,
+            "gender": "Male"
+        },
+        {
+            "age": 21,
+            "monthly_income": 128457,
+            "gender": "Male"
+        },
+        {
+            "age": 71,
+            "monthly_income": 67389,
+            "gender": "Other"
+        },
+        {
+            "age": 46,
+            "monthly_income": 68014,
+            "gender": "Female"
+        },
+        {
+            "age": 35,
+            "monthly_income": 178898,
+            "gender": "Male"
+        },
+        {
+            "age": 43,
+            "monthly_income": 45297,
+            "gender": "Other"
+        },
+        {
+            "age": 61,
+            "monthly_income": 58890,
+            "gender": "Male"
+        },
+        {
+            "age": 51,
+            "monthly_income": 36322,
+            "gender": "Male"
+        },
+        {
+            "age": 27,
+            "monthly_income": 50739,
+            "gender": "Female"
+        }
+    ],
+    "data_info": {
+        "total_rows": 11764,
+        "displayed_rows": 100,
+        "columns": [
+            "age",
+            "monthly_income",
+            "gender"
+        ]
+    },
+    "query": "Show a bar chart of average monthly income by gender",
+    "timestamp": "2026-03-11T23:30:53.344689",
+    "visualization_file": "d:\\Project Phase 5 (3)\\Project Phase 5\\Project Phase\\outputs\\visualization_20260311_233052.png",
+    "visualization_base64": "iVBORw0KGgoAAAANSUhEUgAAA90AAAJOCAYAAACqS2TfAAAAOXRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjguMiwg..."
+}

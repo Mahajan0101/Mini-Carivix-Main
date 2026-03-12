@@ -1,5 +1,5 @@
-import { Send, Plus, MessageSquare, TrendingUp, BarChart3, PieChart, Clock, Mic, Paperclip, FileText, Sparkles, ChevronRight, Edit2, ArrowDown, Trash2, AlertTriangle } from 'lucide-react';
-import { useState, useRef, useEffect } from 'react';
+import { useRef, useState, useEffect } from 'react';
+import { Send, Plus, MessageSquare, TrendingUp, BarChart3, PieChart, Clock, Mic, Paperclip, FileText, Sparkles, ChevronRight, Edit2, Trash2, AlertTriangle } from 'lucide-react';
 import { chatService, Message as DBMessage, Chat as DBChat } from '../services/chatService';
 import { aiService } from '../services/aiService';
 import LandingSections from '../components/LandingSections';
@@ -39,19 +39,57 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
   const [selectedChatId, setSelectedChatId] = useState<string | null>(null);
   const [editingChatId, setEditingChatId] = useState<string | null>(null);
   const [editingTitle, setEditingTitle] = useState('');
-  const [showScrollButton, setShowScrollButton] = useState(false);
   const [deleteChatId, setDeleteChatId] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
 
-  // Track dark/light theme changes
+  // Animation Re-trigger Logic
+  const [animationKey, setAnimationKey] = useState(0);
+  const [workflowRevealKey, setWorkflowRevealKey] = useState(0);
+  const workflowRef = useRef<HTMLDivElement>(null);
+  const lastScrollY = useRef(0);
+
   useEffect(() => {
-    const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains('dark'));
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => observer.disconnect();
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY === 0 && lastScrollY.current > 0) {
+        setAnimationKey(prev => prev + 1);
+      }
+      lastScrollY.current = currentScrollY;
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setWorkflowRevealKey(prev => prev + 1);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    if (workflowRef.current) observer.observe(workflowRef.current);
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, []);
+
+  const renderAnimatedLetters = (text: string, startDelay: number, animKey: number, isGradient = false) => {
+    return text.split('').map((char, i) => (
+      <span
+        key={`${animKey}-${i}`}
+        className={`inline-block animate-reveal ${isGradient ? 'bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] bg-clip-text text-transparent' : ''}`}
+        style={{ 
+          animationDelay: `${startDelay + (i * 0.03)}s`,
+          whiteSpace: char === ' ' ? 'pre' : 'normal'
+        }}
+      >
+        {char}
+      </span>
+    ));
+  };
+
+
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -70,24 +108,12 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
     if (chatContainerRef.current && messages.length > 0) {
-      chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
+      chatContainerRef.current.scrollTo({
+        top: chatContainerRef.current.scrollHeight,
+        behavior: 'smooth'
+      });
     }
   }, [messages]);
-
-  // Detect scroll position to show/hide scroll button
-  useEffect(() => {
-    const container = chatContainerRef.current;
-    if (!container) return;
-
-    const handleScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = container;
-      const isNearBottom = scrollHeight - scrollTop - clientHeight < 100;
-      setShowScrollButton(!isNearBottom && messages.length > 0);
-    };
-
-    container.addEventListener('scroll', handleScroll);
-    return () => container.removeEventListener('scroll', handleScroll);
-  }, [messages.length]);
 
   const loadChats = async () => {
     const chats = await chatService.getChats();
@@ -102,65 +128,71 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
     setMessages(msgs);
   };
 
-  const scrollToBottom = () => {
-    if (chatContainerRef.current) {
-      chatContainerRef.current.scrollTo({
-        top: chatContainerRef.current.scrollHeight,
-        behavior: 'smooth'
-      });
-    }
-  };
-
   const handleNewChat = async () => {
-    const newChat = await chatService.createChat('New Conversation');
+    const newChat = await chatService.createChat('New Analysis');
     if (newChat) {
       setPreviousChats([newChat, ...previousChats]);
       setSelectedChatId(newChat.id);
     }
   };
 
-  const handleSendMessage = async () => {
-    if (!inputMessage.trim() || !isLoggedIn) return;
+  const handleRenameChat = async (chatId: string, newTitle: string) => {
+    await chatService.updateChat(chatId, newTitle);
+    setPreviousChats(chats => chats.map(c => c.id === chatId ? { ...c, title: newTitle } : c));
+    setEditingChatId(null);
+  };
 
-    let currentChatId = selectedChatId;
-    if (!currentChatId) {
-      const newChat = await chatService.createChat("New Conversation");
-      if (newChat) {
-        currentChatId = newChat.id;
-        setSelectedChatId(newChat.id);
-        setPreviousChats([newChat, ...previousChats]);
-      } else {
-        return;
+  const handleDeleteChat = async () => {
+    if (deleteChatId) {
+      await chatService.deleteChat(deleteChatId);
+      setPreviousChats(chats => chats.filter(c => c.id !== deleteChatId));
+      if (selectedChatId === deleteChatId) {
+        setSelectedChatId(previousChats.find(c => c.id !== deleteChatId)?.id || null);
       }
+      setDeleteChatId(null);
+      setShowDeleteModal(false);
     }
+  };
 
-    const userMessage: Partial<Message> = {
-      text: inputMessage,
-      is_user: true,
-    };
+  const handleUpdateChartTitle = async (messageId: string, newTitle: string) => {
+    if (!selectedChatId) return;
+    await chatService.updateMessage(messageId, { chartTitle: newTitle });
+    setMessages(prev => prev.map(m => m.id === messageId ? { ...m, chartTitle: newTitle } : m));
+  };
 
-    const savedUserMsg = await chatService.sendMessage(currentChatId, userMessage);
-    if (savedUserMsg) {
-      setMessages((prev) => [...prev, savedUserMsg]);
-    }
+  const handleSendMessage = async () => {
+    if (!inputMessage.trim() || !selectedChatId) return;
 
-    const query = inputMessage;
+    const currentChatId = selectedChatId;
+    const userMsgText = inputMessage.trim();
     setInputMessage('');
+
+    // Save User Message
+    const userMsg = await chatService.sendMessage(currentChatId, {
+      is_user: true,
+      text: userMsgText
+    });
+    if (userMsg) {
+      setMessages((prev) => [...prev, userMsg]);
+    }
 
     try {
       // Call Python Backend for Analysis
-      const aiResponse = await aiService.analyzeQuery(query);
+      const aiResponse = await aiService.analyzeQuery(userMsgText);
 
       // Intelligent Auto-naming logic based on Backend Analysis
       if (messages.length === 0) {
         let intelligentTitle = "New Analysis";
 
-        if (aiResponse.intent === "GREETING") {
+        const intentUpper = aiResponse.intent?.toUpperCase();
+
+        if (intentUpper === "GREETING") {
           intelligentTitle = "Greeting";
-        } else if (aiResponse.entities && aiResponse.entities.length > 0) {
-          const entityStr = aiResponse.entities.join(', ').replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
+        } else if (aiResponse.entities && Object.keys(aiResponse.entities).length > 0) {
+          const entityValues = Object.values(aiResponse.entities).flat().filter(v => typeof v === 'string');
+          const entityStr = entityValues.join(', ').replace('_', ' ').replace(/\b\w/g, c => c.toUpperCase());
           const truncatedEntities = entityStr.length > 15 ? entityStr.substring(0, 15) + '...' : entityStr;
-          intelligentTitle = `${aiResponse.intent}: ${truncatedEntities}`;
+          intelligentTitle = entityStr ? `${aiResponse.intent}: ${truncatedEntities}` : `${aiResponse.intent} Analysis`;
         } else {
           intelligentTitle = `${aiResponse.intent} Analysis`;
         }
@@ -171,54 +203,65 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
         ));
       }
 
+      // Universal Data Transformation Engine for all 20+ Visualization Types
       let botMessage: Partial<Message> = {
         is_user: false,
         text: '',
-        analysis: aiResponse.ai_analysis || `Intent: ${aiResponse.intent} | Entities: ${aiResponse.entities.join(', ')}`
+        analysis: aiResponse.summary || `Intent: ${aiResponse.intent}`,
+        chartType: aiResponse.visualization_type || undefined,
+        image_base64: aiResponse.image_base64 || null // Capture the static visualization from backend
       };
+      const rawData = aiResponse.json_output;
 
-      // Universal Data Transformation Engine for all 20+ Visualization Types
-      botMessage.chartType = aiResponse.chart_type;
-      const rawData = aiResponse.response;
+      const intentUpper = aiResponse.intent?.toUpperCase();
 
-      if (aiResponse.intent === 'PREDICT') {
-        botMessage.text = "Here is the intelligent forecast for the next period.";
-      } else if (aiResponse.intent === 'TREND') {
-        botMessage.text = "I've analyzed the historical trajectory of your business metrics.";
-      } else if (aiResponse.intent === 'SUMMARIZE' || aiResponse.intent === 'COMPARE') {
+      if (intentUpper === 'PREDICT') {
+        botMessage.text = "Here is the intelligent forecast based on your history.";
+      } else if (intentUpper === 'TREND') {
+        botMessage.text = "I've analyzed the historical trajectory of the requested metrics.";
+      } else if (intentUpper === 'SUMMARISE' || intentUpper === 'COMPARE') {
         botMessage.text = "Analysis complete. Here is the categorized breakdown of your request.";
+      } else if (intentUpper === 'GREETING') {
+        botMessage.text = aiResponse.summary || rawData?.message || "Hello! How can I help you today?";
+        botMessage.analysis = undefined;
       } else {
         botMessage.text = "Analysis processed successfully.";
       }
 
       // Universal Data Mapping
-      const sourceData = rawData.summary || rawData.trend_analysis || rawData.monthly_comparisons || rawData;
+      // The backend now returns structured data in json_output
+      const sourceData = rawData.data || rawData.summary || rawData.trend_analysis || rawData.monthly_comparisons || rawData;
 
-      if (sourceData && !sourceData.message) {
-        if (Array.isArray(sourceData)) {
-          botMessage.chartData = sourceData.map((item: any) => ({
-            name: item.name || item.month || 'Data',
-            value: item.value || item.Sales_units || 0,
-            sales: item.Sales_units || item.sales || 0,
-            profits: item.Profit || item.profits || 0,
-            size: item.size || item.value || 100, // For treemap
-            x: item.x || item.Sales_units || 0,   // For scatter
-            y: item.y || item.Profit || 0         // For scatter
-          }));
-        } else if (typeof sourceData === 'object' && Object.keys(sourceData).length > 0) {
-          botMessage.chartData = Object.keys(sourceData).map(key => ({
-            name: key.replace('_', ' ').replace('+', ' '),
-            value: sourceData[key].total || sourceData[key].latest || sourceData[key].sales || sourceData[key].revenue || sourceData[key] || 0,
-            sales: sourceData[key].Sales_units || sourceData[key].sales || 0,
-            profits: sourceData[key].Profit || sourceData[key].profits || 0,
-            size: sourceData[key].total || sourceData[key] || 100,
-            x: sourceData[key].rolling_average || sourceData[key].sales || 0,
-            y: sourceData[key].latest_value || sourceData[key].profits || 0
-          }));
+      if (intentUpper !== 'GREETING') {
+        if (sourceData && !sourceData.message) {
+          if (Array.isArray(sourceData)) {
+            botMessage.chartData = sourceData.map((item: any) => ({
+              name: item.name || item.month || item.label || item.category || 'Data',
+              value: item.value || item.Sales_units || item.count || 0,
+              sales: item.Sales_units || item.sales || 0,
+              profits: item.Profit || item.profits || 0,
+              size: item.size || item.value || 100, // For treemap
+              x: item.x || item.Sales_units || 0,   // For scatter
+              y: item.y || item.Profit || 0         // For scatter
+            }));
+          } else if (typeof sourceData === 'object' && Object.keys(sourceData).length > 0) {
+            botMessage.chartData = Object.keys(sourceData).map(key => {
+              const val = sourceData[key];
+              return {
+                name: key.replace('_', ' ').replace('+', ' '),
+                value: typeof val === 'object' ? (val.total || val.latest || val.sales || val.revenue || val.count || 0) : (val || 0),
+                sales: val.Sales_units || val.sales || 0,
+                profits: val.Profit || val.profits || 0,
+                size: val.total || val || 100,
+                x: val.rolling_average || val.sales || 0,
+                y: val.latest_value || val.profits || 0
+              };
+            });
+          }
         }
       }
 
-      if (!botMessage.chartData) {
+      if (!botMessage.chartData && !botMessage.analysis) {
         botMessage.text = typeof rawData === 'string' ? rawData : (rawData.message || botMessage.text);
       }
 
@@ -239,81 +282,20 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
     }
   };
 
-  const handleUpdateChartTitle = async (messageId: string, newTitle: string) => {
-    const success = await chatService.updateMessage(messageId, { chartTitle: newTitle });
-    if (success) {
-      setMessages(messages.map(m => m.id === messageId ? { ...m, chartTitle: newTitle } : m));
-    }
-  };
-
-  const handleRenameChat = async (chatId: string) => {
-    if (!editingTitle.trim()) return;
-    const success = await chatService.updateChat(chatId, editingTitle);
-    if (success) {
-      setPreviousChats(prev => prev.map(c => c.id === chatId ? { ...c, title: editingTitle } : c));
-    }
-    setEditingChatId(null);
-  };
-
-  const handleDeleteChat = async () => {
-    if (!deleteChatId) return;
-    const success = await chatService.deleteChat(deleteChatId);
-    if (success) {
-      setPreviousChats(prev => prev.filter(c => c.id !== deleteChatId));
-      if (selectedChatId === deleteChatId) {
-        const remaining = previousChats.filter(c => c.id !== deleteChatId);
-        setSelectedChatId(remaining.length > 0 ? remaining[0].id : null);
-      }
-    }
-    setShowDeleteModal(false);
-    setDeleteChatId(null);
-  };
-
-  const handleFileUpload = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file && isLoggedIn && selectedChatId) {
-      const allowedExtensions = ['.xlsx', '.xls', '.xlsm', '.xlsb', '.csv', '.tsv', '.ods', '.numbers', '.xml', '.xltx', '.xlt'];
-      const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
-
-      if (!allowedExtensions.includes(fileExtension)) {
-        alert(`File type ${fileExtension} is not supported. Please upload: ${allowedExtensions.join(', ')}`);
-        if (fileInputRef.current) fileInputRef.current.value = '';
-        return;
-      }
-
-      const userMessage: Partial<Message> = {
-        text: `Uploaded file: ${file.name}`,
-        is_user: true,
-        attachment: {
-          name: file.name,
-          type: file.type,
-          url: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined
-        }
-      };
-
-      const savedMsg = await chatService.sendMessage(selectedChatId, userMessage);
-      if (savedMsg) {
-        setMessages((prev) => [...prev, savedMsg]);
-      }
-
-      if (fileInputRef.current) fileInputRef.current.value = '';
+    if (file) {
+      // Logic for file processing would go here
+      console.log('File selected:', file.name);
     }
   };
 
-  const handleVoiceInput = () => {
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-      if (isListening) {
-        setIsListening(false);
-        return;
-      }
 
-      const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
+
+  const startVoiceRecognition = () => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (SpeechRecognition) {
       const recognition = new SpeechRecognition();
-
       recognition.continuous = false;
       recognition.interimResults = false;
       recognition.lang = 'en-US';
@@ -324,12 +306,12 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
 
       recognition.onresult = (event: SpeechRecognitionEvent) => {
         const transcript = event.results[0][0].transcript;
-        setInputMessage((prev) => prev + (prev ? ' ' : '') + transcript);
+        setInputMessage(transcript);
         setIsListening(false);
       };
 
       recognition.onerror = (event: SpeechRecognitionErrorEvent) => {
-        console.error('Voice input error:', event.error);
+        console.error('Speech recognition error:', event.error);
         setIsListening(false);
       };
 
@@ -356,11 +338,14 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32">
           <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-8xl font-black text-[var(--text-primary)] mb-8 tracking-tighter">
-              ASK. VISUALIZE.
-              <span className="block bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] bg-clip-text text-transparent">
-                ACHIEVE.
-              </span>
+            <h1 key={animationKey} className="text-5xl md:text-8xl font-black text-[var(--text-primary)] mb-8 tracking-tighter">
+              <div className="mb-2">
+                {renderAnimatedLetters("ASK. ", 0.1, animationKey)}
+                {renderAnimatedLetters("VISUALIZE.", 0.4, animationKey)}
+              </div>
+              <div className="block">
+                {renderAnimatedLetters("ACHIEVE.", 0.8, animationKey, true)}
+              </div>
             </h1>
             <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto mb-12 font-light leading-relaxed tracking-wide">
               Transform natural language questions into powerful data insights with automatic visualizations and AI-generated summaries.
@@ -393,10 +378,11 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
           </div>
         </div>
 
-        <div className="py-24 relative z-10">
+        <div ref={workflowRef} className="py-24 relative z-10">
           <div className="max-w-7xl mx-auto px-6 text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-black text-[var(--text-primary)] mb-4 tracking-tighter">
-              Intelligent <span className="text-[#14b8a6]">Workflow</span>
+              {renderAnimatedLetters("Intelligent ", 0.1, workflowRevealKey)}
+              <span className="text-[#14b8a6]">{renderAnimatedLetters("Workflow", 0.3, workflowRevealKey)}</span>
             </h2>
             <p className="text-[var(--text-secondary)] font-medium max-w-2xl mx-auto">
               From raw data to executive insights in four automated phases.
@@ -434,50 +420,40 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
               className="w-full flex items-center justify-center space-x-3 px-6 py-4 bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] text-white rounded-2xl hover:scale-[1.02] transition-all shadow-lg shadow-[#14b8a6]/20 font-bold"
             >
               <Plus className="w-5 h-5" />
-              <span>New Chat</span>
+              <span>New Analysis</span>
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 scrollbar-history">
-            <h3 className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-4 ml-2">Recent History</h3>
-            <div className="space-y-2">
+          <div className="flex-1 overflow-y-auto py-4 space-y-2 px-3 scrollbar-chat relative">
+            <div className="px-3 mb-2">
+              <h3 className="text-[10px] font-black text-gray-500 uppercase tracking-[0.2em] mb-4">Recent Conversations</h3>
               {previousChats.map((chat) => (
                 <button
                   key={chat.id}
                   onClick={() => setSelectedChatId(chat.id)}
-                  className={`w-full text-left p-4 rounded-xl transition-all group border ${selectedChatId === chat.id
-                    ? 'bg-white/5 border-[#14b8a6]/30 shadow-lg'
-                    : 'hover:bg-white/5 border-transparent hover:border-white/5'}`}
+                  className={`w-full text-left p-4 rounded-2xl transition-all mb-2 group relative overflow-hidden ${selectedChatId === chat.id
+                    ? 'bg-[#14b8a6]/10 border border-[#14b8a6]/30 shadow-sm'
+                    : 'hover:bg-white/5 border border-transparent'
+                    }`}
                 >
                   <div className="flex items-start space-x-3">
-                    <div className={`p-2 rounded-lg ${selectedChatId === chat.id ? 'bg-[#14b8a6]/10 text-[#14b8a6]' : 'bg-white/5 text-gray-500'}`}>
-                      <MessageSquare className="w-4 h-4" />
-                    </div>
+                    <MessageSquare className={`w-4 h-4 mt-1 transition-colors ${selectedChatId === chat.id ? 'text-[#14b8a6]' : 'text-gray-500 group-hover:text-gray-400'}`} />
                     <div className="flex-1 min-w-0">
                       {editingChatId === chat.id ? (
                         <input
-                          type="text"
+                          autoFocus
+                          className="bg-transparent border-b border-[#14b8a6] text-[13px] font-bold text-[var(--text-primary)] w-full focus:outline-none"
                           value={editingTitle}
                           onChange={(e) => setEditingTitle(e.target.value)}
-                          onBlur={() => handleRenameChat(chat.id)}
-                          onKeyDown={(e) => e.key === 'Enter' && handleRenameChat(chat.id)}
-                          autoFocus
-                          className="w-full bg-slate-800 border border-[#14b8a6]/50 rounded px-2 py-1 text-xs text-white focus:outline-none"
-                          onClick={(e) => e.stopPropagation()}
+                          onBlur={() => handleRenameChat(chat.id, editingTitle)}
+                          onKeyPress={(e) => e.key === 'Enter' && handleRenameChat(chat.id, editingTitle)}
                         />
                       ) : (
-                        <div className="flex items-center justify-between group/title">
-                          <p
-                            onDoubleClick={(e) => {
-                              e.stopPropagation();
-                              setEditingChatId(chat.id);
-                              setEditingTitle(chat.title);
-                            }}
-                            className={`text-sm font-bold truncate cursor-text ${selectedChatId === chat.id ? 'text-[var(--text-primary)]' : 'text-gray-400 group-hover:text-gray-300'}`}
-                          >
+                        <div className="flex items-center justify-between">
+                          <p className={`text-[13px] font-bold truncate transition-colors ${selectedChatId === chat.id ? 'text-[var(--text-primary)]' : 'text-gray-500 group-hover:text-gray-400'}`}>
                             {chat.title}
                           </p>
-                          <div className="flex items-center opacity-0 group-hover/title:opacity-100 transition-all">
+                          <div className={`flex transition-opacity duration-200 ${selectedChatId === chat.id || 'opacity-0 group-hover:opacity-100'}`}>
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -546,6 +522,7 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
                         type={message.chartType || 'bar'}
                         title={message.chartTitle || message.text || 'Intelligence Report'}
                         explanation={message.analysis || ''}
+                        image_base64={message.image_base64}
                         onTitleChange={(newTitle) => handleUpdateChartTitle(message.id, newTitle)}
                       />
                     )}
@@ -579,171 +556,91 @@ export default function Home({ isLoggedIn, forceLanding, onOpenChat }: HomeProps
             </div>
           </div>
 
-          {/* Scroll to Bottom Button */}
-          {showScrollButton && (
-            <button
-              onClick={scrollToBottom}
-              className="absolute bottom-28 right-8 p-4 bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] text-white rounded-full shadow-2xl shadow-[#14b8a6]/30 hover:scale-110 transition-all duration-300 z-20 animate-in fade-in slide-in-from-bottom-4 group"
-              title="Scroll to bottom"
-            >
-              <ArrowDown className="w-5 h-5 group-hover:translate-y-0.5 transition-transform" />
-            </button>
-          )}
-
-          {/* Chat Input */}
-          <div className="p-8 pb-10 relative z-10">
+          <div className="p-8 relative">
             <div className="max-w-4xl mx-auto">
-              <div className="relative bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[2rem] p-4 shadow-2xl transition-all focus-within:border-[#14b8a6]/30">
-                <div className="flex items-end space-x-3">
-                  <input
-                    type="file"
-                    ref={fileInputRef}
-                    onChange={handleFileChange}
-                    accept=".xlsx,.xls,.xlsm,.xlsb,.csv,.tsv,.ods,.numbers,.xml,.xltx,.xlt"
-                    className="hidden"
-                  />
-                  <button
-                    onClick={handleFileUpload}
-                    className="p-4 bg-white/5 text-gray-400 rounded-2xl hover:bg-white/10 hover:text-white transition-all mb-1"
-                    title="Upload file"
-                  >
-                    <Paperclip className="w-5 h-5" />
-                  </button>
-                  <textarea
-                    value={inputMessage}
-                    onChange={(e) => setInputMessage(e.target.value)}
-                    onKeyPress={handleKeyPress}
-                    placeholder={isListening ? "Listening..." : "Ask me anything about your data..."}
-                    className={`flex-1 px-4 py-4 bg-transparent text-[var(--text-primary)] placeholder-gray-500 focus:outline-none resize-none font-medium leading-relaxed ${isListening ? 'animate-pulse' : ''}`}
-                    rows={1}
-                  />
-                  <div className="flex items-center space-x-2 mb-1">
+              <div className="relative group">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#14b8a6]/20 to-[#0ea5e9]/20 rounded-3xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="relative bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-3xl shadow-2xl overflow-hidden backdrop-blur-xl">
+                  <div className="flex items-center p-2">
                     <button
-                      onClick={handleVoiceInput}
-                      className={`p-4 rounded-2xl transition-all ${isListening ? 'bg-red-500/20 text-red-500 animate-bounce' : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white'}`}
-                      title="Voice input"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="p-4 text-gray-500 hover:text-[#14b8a6] transition-colors"
+                      title="Upload file"
                     >
-                      <Mic className="w-5 h-5" />
+                      <Paperclip className="w-5 h-5" />
                     </button>
-                    <button
-                      onClick={handleSendMessage}
-                      disabled={!inputMessage.trim()}
-                      className="p-4 bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] text-white rounded-2xl hover:scale-105 transition-all shadow-lg shadow-[#14b8a6]/20 disabled:opacity-50 disabled:scale-100 disabled:shadow-none"
-                    >
-                      <Send className="w-5 h-5" />
-                    </button>
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      onChange={handleFileUpload}
+                      className="hidden"
+                      accept=".csv,.xlsx,.xls,.json"
+                    />
+                    <textarea
+                      rows={1}
+                      value={inputMessage}
+                      onChange={(e) => setInputMessage(e.target.value)}
+                      onKeyDown={handleKeyPress}
+                      placeholder="Ask anything about your data..."
+                      className="flex-1 bg-transparent border-none focus:ring-0 text-[var(--text-primary)] placeholder-gray-500 py-4 px-2 resize-none text-[15px] font-medium"
+                    />
+                    <div className="flex items-center space-x-2 px-2">
+                      <button
+                        onClick={startVoiceRecognition}
+                        className={`p-3 rounded-2xl transition-all ${isListening ? 'bg-red-500 text-white animate-pulse' : 'text-gray-500 hover:bg-white/5 hover:text-[#0ea5e9]'
+                          }`}
+                        title="Voice input"
+                      >
+                        <Mic className="w-5 h-5" />
+                      </button>
+                      <button
+                        onClick={handleSendMessage}
+                        disabled={!inputMessage.trim()}
+                        className={`p-3 rounded-2xl transition-all ${inputMessage.trim()
+                          ? 'bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] text-white shadow-lg shadow-[#14b8a6]/20'
+                          : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+                          }`}
+                      >
+                        <Send className="w-5 h-5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
+              <p className="text-center mt-4 text-[10px] text-gray-600 font-bold uppercase tracking-[0.2em]">
+                AI-Powered Analytics Engine • Secure Data Processing
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Delete Confirmation Modal — reacts to light / dark theme */}
-      {showDeleteModal && (() => {
-        // ── Dark theme tokens ──────────────────────────────────────────
-        const overlay = isDark ? 'rgba(10,26,26,0.80)' : 'rgba(15,30,40,0.45)';
-        const cardBg = isDark ? 'linear-gradient(135deg,#0f2323 0%,#1a2e2e 100%)'
-          : 'linear-gradient(160deg,#ffffff 0%,#f0faf9 100%)';
-        const cardBorder = isDark ? '1px solid rgba(20,184,166,0.25)' : '1px solid rgba(20,184,166,0.35)';
-        const cardShadow = isDark
-          ? '0 25px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(20,184,166,0.08), inset 0 1px 0 rgba(255,255,255,0.04)'
-          : '0 20px 50px rgba(0,0,0,0.12), 0 0 0 1px rgba(20,184,166,0.12), inset 0 1px 0 rgba(255,255,255,0.9)';
-        const topGlow = isDark
-          ? 'linear-gradient(90deg,transparent,rgba(20,184,166,0.45),transparent)'
-          : 'linear-gradient(90deg,transparent,rgba(20,184,166,0.55),transparent)';
-        const iconBg = isDark ? 'rgba(245,158,11,0.10)' : 'rgba(245,158,11,0.08)';
-        const iconBorder = isDark ? '1px solid rgba(245,158,11,0.28)' : '1px solid rgba(245,158,11,0.35)';
-        const titleColor = isDark ? '#e2f0ef' : '#0f2d2d';
-        const bodyColor = isDark ? '#6b9e9a' : '#4a7a76';
-        const accentColor = '#14b8a6';
-        const cancelBorder = isDark ? '1px solid rgba(20,184,166,0.20)' : '1px solid rgba(20,184,166,0.30)';
-        const cancelColor = isDark ? '#6b9e9a' : '#4a7a76';
-        const cancelHoverBg = isDark ? 'rgba(20,184,166,0.08)' : 'rgba(20,184,166,0.10)';
-        const cancelHoverColor = '#14b8a6';
-
-        return (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center"
-            style={{ backgroundColor: overlay, backdropFilter: 'blur(10px)' }}
-            onClick={() => { setShowDeleteModal(false); setDeleteChatId(null); }}
-          >
-            <div
-              className="relative rounded-3xl p-8 max-w-sm w-full mx-4"
-              style={{ background: cardBg, border: cardBorder, boxShadow: cardShadow }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Top accent line */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px rounded-full"
-                style={{ background: topGlow }} />
-
-              {/* ── Icon ── */}
-              <div className="flex items-center justify-center mb-5">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center"
-                  style={{ background: iconBg, border: iconBorder }}>
-                  <AlertTriangle className="w-8 h-8" style={{ color: '#f59e0b' }} />
-                </div>
-              </div>
-
-              {/* ── Title ── */}
-              <h3 className="text-xl font-black text-center mb-2" style={{ color: titleColor }}>
-                Delete Chat?
-              </h3>
-
-              {/* ── Body ── */}
-              <p className="text-sm text-center mb-7 leading-relaxed" style={{ color: bodyColor }}>
-                This will permanently delete&nbsp;
-                <span className="font-bold" style={{ color: accentColor }}>
-                  {previousChats.find(c => c.id === deleteChatId)?.title || 'this chat'}
-                </span>
-                &nbsp;and all its messages. This action cannot be undone.
-              </p>
-
-              {/* ── Divider ── */}
-              <div className="mb-5 h-px w-full"
-                style={{ background: isDark ? 'rgba(20,184,166,0.10)' : 'rgba(20,184,166,0.15)' }} />
-
-              {/* ── Actions ── */}
-              <div className="flex space-x-3">
-                <button
-                  onClick={() => { setShowDeleteModal(false); setDeleteChatId(null); }}
-                  className="flex-1 py-3 rounded-2xl font-semibold text-sm transition-all"
-                  style={{ border: cancelBorder, color: cancelColor, background: 'transparent' }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLButtonElement).style.background = cancelHoverBg;
-                    (e.currentTarget as HTMLButtonElement).style.color = cancelHoverColor;
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLButtonElement).style.background = 'transparent';
-                    (e.currentTarget as HTMLButtonElement).style.color = cancelColor;
-                  }}
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleDeleteChat}
-                  className="flex-1 py-3 rounded-2xl font-bold text-sm text-white transition-all"
-                  style={{
-                    background: 'linear-gradient(135deg,#14b8a6 0%,#0ea5e9 100%)',
-                    boxShadow: '0 4px 20px rgba(20,184,166,0.28)',
-                  }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLButtonElement).style.transform = 'scale(1.02)';
-                    (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 6px 28px rgba(20,184,166,0.45)';
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLButtonElement).style.transform = 'scale(1)';
-                    (e.currentTarget as HTMLButtonElement).style.boxShadow = '0 4px 20px rgba(20,184,166,0.28)';
-                  }}
-                >
-                  Delete
-                </button>
-              </div>
+      {/* Delete Chat Modal */}
+      {showDeleteModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-[2.5rem] p-8 max-w-sm w-full shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="w-16 h-16 bg-red-500/10 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+              <AlertTriangle className="w-8 h-8 text-red-500" />
+            </div>
+            <h3 className="text-xl font-bold text-center text-[var(--text-primary)] mb-2">Delete Conversation?</h3>
+            <p className="text-gray-500 text-center text-sm mb-8 leading-relaxed">This action cannot be undone. All messages and visualizations will be permanently removed.</p>
+            <div className="grid grid-cols-2 gap-4">
+              <button
+                onClick={() => setShowDeleteModal(false)}
+                className="py-4 bg-white/5 border border-white/10 rounded-2xl text-[var(--text-primary)] text-xs font-black uppercase tracking-widest hover:bg-white/10 transition-all"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleDeleteChat}
+                className="py-4 bg-red-500 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-red-600 transition-all shadow-lg shadow-red-500/20"
+              >
+                Delete
+              </button>
             </div>
           </div>
-        );
-      })()}
+        </div>
+      )}
     </>
   );
 }

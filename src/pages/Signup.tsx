@@ -8,7 +8,9 @@ interface SignupProps {
 }
 
 export default function Signup({ onNavigate, onLogin }: SignupProps) {
-    const [name, setName] = useState('');
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [phone, setPhone] = useState('');
     const [email, setEmail] = useState(localStorage.getItem('lastEmail') || '');
 
     const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -105,7 +107,7 @@ export default function Signup({ onNavigate, onLogin }: SignupProps) {
         setError('');
 
         try {
-            const user = await authService.signup(name, email, password, location);
+            const user = await authService.signup(firstName, lastName, email, phone, password, location);
             onLogin(user);
         } catch (err) {
             setError(err instanceof Error ? err.message : 'Signup failed');
@@ -137,17 +139,48 @@ export default function Signup({ onNavigate, onLogin }: SignupProps) {
                 )}
 
                 <form onSubmit={handleSubmit} className="space-y-6">
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium text-[var(--text-secondary)] ml-1">First Name</label>
+                            <div className="relative group">
+                                <UserIcon className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2 group-focus-within:text-blue-600 transition-colors" />
+                                <input
+                                    type="text"
+                                    required
+                                    value={firstName}
+                                    onChange={(e) => setFirstName(e.target.value)}
+                                    className="w-full pl-10 pr-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-[var(--text-primary)]"
+                                    placeholder="John"
+                                />
+                            </div>
+                        </div>
+                        <div className="space-y-2">
+                            <label className="text-sm font-medium text-[var(--text-secondary)] ml-1">Last Name</label>
+                            <div className="relative group">
+                                <UserIcon className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2 group-focus-within:text-blue-600 transition-colors" />
+                                <input
+                                    type="text"
+                                    required
+                                    value={lastName}
+                                    onChange={(e) => setLastName(e.target.value)}
+                                    className="w-full pl-10 pr-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-[var(--text-primary)]"
+                                    placeholder="Doe"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
                     <div className="space-y-2">
-                        <label className="text-sm font-medium text-[var(--text-secondary)] ml-1">Full Name</label>
+                        <label className="text-sm font-medium text-[var(--text-secondary)] ml-1">Phone Number</label>
                         <div className="relative group">
-                            <UserIcon className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2 group-focus-within:text-blue-600 transition-colors" />
+                            <svg className="w-5 h-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2 group-focus-within:text-blue-600 transition-colors" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                             <input
-                                type="text"
+                                type="tel"
                                 required
-                                value={name}
-                                onChange={(e) => setName(e.target.value)}
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
                                 className="w-full pl-10 pr-4 py-3 bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all text-[var(--text-primary)]"
-                                placeholder="John Doe"
+                                placeholder="+1 (555) 000-0000"
                             />
                         </div>
                     </div>

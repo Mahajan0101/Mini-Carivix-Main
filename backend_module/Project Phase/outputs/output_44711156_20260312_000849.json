@@ -1,0 +1,325 @@
+{
+    "intent": "Trend",
+    "entities": {
+        "columns": [
+            "monthly_online_orders"
+        ],
+        "aggregations": [],
+        "filters": []
+    },
+    "visualization": "Line Chart",
+    "summary": "\ud83d\udcc8 TREND ANALYSIS for Monthly Online Orders:\n   \u2022 Average: 24.68\n   \u2022 Median: 25.00\n   \u2022 Range: 0.00 to 49.00\n   \u2022 Standard Deviation: 14.44\n   \u2022 Trend Direction: Decreasing (0.2% change)\n   \u2022 Visualization: Line Chart",
+    "data": [
+        {
+            "monthly_online_orders": 16
+        },
+        {
+            "monthly_online_orders": 14
+        },
+        {
+            "monthly_online_orders": 2
+        },
+        {
+            "monthly_online_orders": 20
+        },
+        {
+            "monthly_online_orders": 18
+        },
+        {
+            "monthly_online_orders": 31
+        },
+        {
+            "monthly_online_orders": 10
+        },
+        {
+            "monthly_online_orders": 17
+        },
+        {
+            "monthly_online_orders": 28
+        },
+        {
+            "monthly_online_orders": 2
+        },
+        {
+            "monthly_online_orders": 49
+        },
+        {
+            "monthly_online_orders": 3
+        },
+        {
+            "monthly_online_orders": 27
+        },
+        {
+            "monthly_online_orders": 8
+        },
+        {
+            "monthly_online_orders": 37
+        },
+        {
+            "monthly_online_orders": 6
+        },
+        {
+            "monthly_online_orders": 0
+        },
+        {
+            "monthly_online_orders": 34
+        },
+        {
+            "monthly_online_orders": 46
+        },
+        {
+            "monthly_online_orders": 33
+        },
+        {
+            "monthly_online_orders": 8
+        },
+        {
+            "monthly_online_orders": 25
+        },
+        {
+            "monthly_online_orders": 7
+        },
+        {
+            "monthly_online_orders": 18
+        },
+        {
+            "monthly_online_orders": 25
+        },
+        {
+            "monthly_online_orders": 45
+        },
+        {
+            "monthly_online_orders": 9
+        },
+        {
+            "monthly_online_orders": 42
+        },
+        {
+            "monthly_online_orders": 29
+        },
+        {
+            "monthly_online_orders": 39
+        },
+        {
+            "monthly_online_orders": 35
+        },
+        {
+            "monthly_online_orders": 30
+        },
+        {
+            "monthly_online_orders": 7
+        },
+        {
+            "monthly_online_orders": 41
+        },
+        {
+            "monthly_online_orders": 46
+        },
+        {
+            "monthly_online_orders": 12
+        },
+        {
+            "monthly_online_orders": 36
+        },
+        {
+            "monthly_online_orders": 29
+        },
+        {
+            "monthly_online_orders": 14
+        },
+        {
+            "monthly_online_orders": 34
+        },
+        {
+            "monthly_online_orders": 2
+        },
+        {
+            "monthly_online_orders": 28
+        },
+        {
+            "monthly_online_orders": 23
+        },
+        {
+            "monthly_online_orders": 44
+        },
+        {
+            "monthly_online_orders": 22
+        },
+        {
+            "monthly_online_orders": 8
+        },
+        {
+            "monthly_online_orders": 1
+        },
+        {
+            "monthly_online_orders": 14
+        },
+        {
+            "monthly_online_orders": 31
+        },
+        {
+            "monthly_online_orders": 17
+        },
+        {
+            "monthly_online_orders": 28
+        },
+        {
+            "monthly_online_orders": 39
+        },
+        {
+            "monthly_online_orders": 2
+        },
+        {
+            "monthly_online_orders": 32
+        },
+        {
+            "monthly_online_orders": 6
+        },
+        {
+            "monthly_online_orders": 29
+        },
+        {
+            "monthly_online_orders": 26
+        },
+        {
+            "monthly_online_orders": 37
+        },
+        {
+            "monthly_online_orders": 28
+        },
+        {
+            "monthly_online_orders": 30
+        },
+        {
+            "monthly_online_orders": 0
+        },
+        {
+            "monthly_online_orders": 40
+        },
+        {
+            "monthly_online_orders": 42
+        },
+        {
+            "monthly_online_orders": 26
+        },
+        {
+            "monthly_online_orders": 26
+        },
+        {
+            "monthly_online_orders": 28
+        },
+        {
+            "monthly_online_orders": 4
+        },
+        {
+            "monthly_online_orders": 2
+        },
+        {
+            "monthly_online_orders": 28
+        },
+        {
+            "monthly_online_orders": 40
+        },
+        {
+            "monthly_online_orders": 38
+        },
+        {
+            "monthly_online_orders": 12
+        },
+        {
+            "monthly_online_orders": 32
+        },
+        {
+            "monthly_online_orders": 19
+        },
+        {
+            "monthly_online_orders": 2
+        },
+        {
+            "monthly_online_orders": 42
+        },
+        {
+            "monthly_online_orders": 16
+        },
+        {
+            "monthly_online_orders": 46
+        },
+        {
+            "monthly_online_orders": 3
+        },
+        {
+            "monthly_online_orders": 32
+        },
+        {
+            "monthly_online_orders": 32
+        },
+        {
+            "monthly_online_orders": 5
+        },
+        {
+            "monthly_online_orders": 40
+        },
+        {
+            "monthly_online_orders": 13
+        },
+        {
+            "monthly_online_orders": 45
+        },
+        {
+            "monthly_online_orders": 6
+        },
+        {
+            "monthly_online_orders": 5
+        },
+        {
+            "monthly_online_orders": 2
+        },
+        {
+            "monthly_online_orders": 36
+        },
+        {
+            "monthly_online_orders": 21
+        },
+        {
+            "monthly_online_orders": 37
+        },
+        {
+            "monthly_online_orders": 7
+        },
+        {
+            "monthly_online_orders": 23
+        },
+        {
+            "monthly_online_orders": 12
+        },
+        {
+            "monthly_online_orders": 12
+        },
+        {
+            "monthly_online_orders": 0
+        },
+        {
+            "monthly_online_orders": 40
+        },
+        {
+            "monthly_online_orders": 35
+        },
+        {
+            "monthly_online_orders": 31
+        },
+        {
+            "monthly_online_orders": 4
+        }
+    ],
+    "data_info": {
+        "total_rows": 11764,
+        "displayed_rows": 100,
+        "columns": [
+            "monthly_online_orders"
+        ]
+    },
+    "query": "Show the trend of monthly online orders",
+    "timestamp": "2026-03-12T00:08:49.182588",
+    "visualization_file": "/Users/sindhureddy/Downloads/Mini Carivix/backend_module/Project Phase/outputs/visualization_20260312_000848.png",
+    "visualization_base64": "iVBORw0KGgoAAAANSUhEUgAAA90AAAJOCAYAAACqS2TfAAAAOXRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjguMiwg..."
+}

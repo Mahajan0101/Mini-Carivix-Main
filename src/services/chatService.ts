@@ -15,6 +15,7 @@ export interface Message {
     chartType?: string;
     chartTitle?: string;
     analysis?: string;
+    image_base64?: string | null;
 }
 
 export interface Chat {
@@ -94,7 +95,8 @@ export const chatService = {
             timestamp: new Date(m.timestamp),
             chartData: m.chart_data,
             chartType: m.chart_type,
-            chartTitle: m.chart_title
+            chartTitle: m.chart_title,
+            image_base64: m.image_base64 // Added mapping
         }));
     },
 
@@ -111,6 +113,7 @@ export const chatService = {
                     chart_type: message.chartType,
                     chart_title: message.chartTitle,
                     analysis: message.analysis,
+                    image_base64: message.image_base64, // Added persist
                     timestamp: new Date().toISOString()
                 }
             ])
@@ -127,7 +130,8 @@ export const chatService = {
             timestamp: new Date(data.timestamp),
             chartData: data.chart_data,
             chartType: data.chart_type,
-            chartTitle: data.chart_title
+            chartTitle: data.chart_title,
+            image_base64: data.image_base64 // Added mapping
         };
     },
 

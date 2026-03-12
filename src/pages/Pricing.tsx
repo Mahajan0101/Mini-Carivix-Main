@@ -63,13 +63,15 @@ export default function Pricing() {
   ];
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-gradient-mesh transition-colors duration-300 relative overflow-hidden font-gravix">
+    <div className="min-h-[calc(100vh-4rem)] bg-gradient-mesh transition-colors duration-300 relative overflow-hidden">
       <div className="absolute inset-0 bg-circuit-pattern opacity-[0.03] pointer-events-none"></div>
       <div className="absolute inset-0 bg-dot-pattern opacity-[0.1] pointer-events-none"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-16 relative z-10">
           <h1 className="text-5xl font-black text-[var(--text-primary)] mb-6 tracking-tighter">
-            Simple, <span className="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">Transparent Pricing</span>
+            <span className="inline-block animate-reveal" style={{ animationDelay: '0.1s' }}>Simple,&nbsp;</span>
+            <span className="inline-block bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent animate-reveal" style={{ animationDelay: '0.3s' }}>Transparent&nbsp;</span>
+            <span className="inline-block bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent animate-reveal" style={{ animationDelay: '0.5s' }}>Pricing</span>
           </h1>
           <p className="text-xl text-[var(--text-secondary)] max-w-3xl mx-auto font-light leading-relaxed">
             Choose the plan that fits your needs. Upgrade, downgrade, or cancel anytime.

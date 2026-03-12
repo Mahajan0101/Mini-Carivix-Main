@@ -5,6 +5,7 @@ export default {
     extend: {
       fontFamily: {
         gravix: ['Gravix', 'Orbitron', 'sans-serif'],
+        inter: ['Inter', 'sans-serif'],
       },
     },
   },

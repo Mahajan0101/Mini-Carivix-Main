@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Navigation from './components/Navigation';
+import CursorEffect from './components/CursorEffect';
 import Home from './pages/Home';
 import About from './pages/About';
 import Features from './pages/Features';
@@ -11,6 +12,7 @@ import Signup from './pages/Signup';
 import ForgotPassword from './pages/ForgotPassword';
 import Documentation from './pages/Documentation';
 import LoginHistory from './pages/LoginHistory';
+import Blog from './pages/Blog';
 import { authService, User } from './services/authService';
 
 function App() {
@@ -46,7 +48,7 @@ function App() {
     setShowLandingOnHome(false);
   };
 
-  const handleLogout = () => {
+  const executeLogout = () => {
     authService.logout();
     setIsLoggedIn(false);
     setCurrentUser(null);
@@ -54,12 +56,42 @@ function App() {
     setShowLandingOnHome(true);
   };
 
-  const handleNavigate = (page: string) => {
+  const handleLogout = () => {
+    // @ts-ignore
+    if (window.profileNavigationInterceptor) {
+      // @ts-ignore
+      window.profileNavigationInterceptor(executeLogout);
+    } else {
+      executeLogout();
+    }
+  };
+
+  const executeNavigate = (page: string) => {
     setCurrentPage(page);
     if (page === 'home') {
       setShowLandingOnHome(true);
     } else {
       setShowLandingOnHome(false);
+    }
+  };
+
+  const handleNavigate = (page: string) => {
+    // @ts-ignore
+    if (window.profileNavigationInterceptor) {
+      // @ts-ignore
+      window.profileNavigationInterceptor(() => executeNavigate(page));
+    } else {
+      executeNavigate(page);
+    }
+  };
+
+  const handleShowCommunityModal = (show: boolean) => {
+    // @ts-ignore
+    if (show && window.profileNavigationInterceptor) {
+      // @ts-ignore
+      window.profileNavigationInterceptor(() => setShowCommunityModal(true));
+    } else {
+      setShowCommunityModal(show);
     }
   };
 
@@ -85,6 +117,8 @@ function App() {
         return <Features />;
       case 'pricing':
         return <Pricing />;
+      case 'blog':
+        return <Blog />;
       case 'login':
         return <Login onLogin={handleLogin} onNavigate={handleNavigate} />;
       case 'signup':
@@ -116,6 +150,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-mesh text-[var(--text-primary)] transition-colors duration-300 relative flex flex-col">
+      <CursorEffect disabled={currentPage === 'home' && isLoggedIn && !showLandingOnHome} />
       <div className="fixed inset-0 w-full h-full pointer-events-none z-0">
         <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-[#14b8a6]/10 rounded-full blur-[120px] animate-pulse"></div>
         <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-[#0ea5e9]/10 rounded-full blur-[120px] animate-pulse delay-700"></div>
@@ -131,7 +166,7 @@ function App() {
           currentUser={currentUser}
           onLogout={handleLogout}
           showCommunityModal={showCommunityModal}
-          setShowCommunityModal={setShowCommunityModal}
+          setShowCommunityModal={handleShowCommunityModal}
         />
         {renderPage()}
       </div>

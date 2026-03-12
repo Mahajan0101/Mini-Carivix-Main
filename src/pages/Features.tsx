@@ -47,7 +47,8 @@ export default function Features() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-16 relative z-10">
           <h1 className="text-5xl font-black text-[var(--text-primary)] mb-6 tracking-tighter">
-            Powerful <span className="bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] bg-clip-text text-transparent">Features</span>
+            <span className="inline-block animate-reveal" style={{ animationDelay: '0.1s' }}>Powerful&nbsp;</span>
+            <span className="inline-block bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] bg-clip-text text-transparent animate-reveal" style={{ animationDelay: '0.3s' }}>Features</span>
           </h1>
           <p className="text-xl text-[var(--text-secondary)] max-w-3xl mx-auto font-light leading-relaxed">
             Everything you need to turn your data into actionable insights, all powered by cutting-edge AI technology.
@@ -60,7 +61,7 @@ export default function Features() {
             return (
               <div
                 key={index}
-                className="bg-[var(--bg-secondary)]/80 backdrop-blur-xl rounded-[2.5rem] p-8 shadow-xl border border-[var(--border-color)] hover:border-[#14b8a6]/30 transition-all hover:-translate-y-2 group relative overflow-hidden"
+                className="bg-[var(--bg-secondary)]/80 backdrop-blur-xl rounded-[2.5rem] p-8 shadow-xl border border-[var(--border-color)] hover:border-[#14b8a6]/40 transition-all duration-300 hover:scale-[1.05] hover:shadow-[0_20px_50px_rgba(20,184,166,0.15)] group relative overflow-hidden cursor-default"
               >
                 <div className="absolute inset-0 bg-grid-pattern opacity-5"></div>
                 <div className="relative z-10">

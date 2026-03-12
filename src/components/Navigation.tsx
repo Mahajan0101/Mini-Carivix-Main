@@ -1,4 +1,4 @@
-import { Menu, X, Users, Info, Zap, DollarSign, Twitter, Linkedin, Instagram, Facebook, MessageSquare, Moon, Sun } from 'lucide-react';
+import { Menu, X, Users, Info, Zap, DollarSign, FileText, Twitter, Linkedin, Instagram, Facebook, MessageSquare, Moon, Sun } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { User } from '../services/authService';
 
@@ -97,6 +97,14 @@ export default function Navigation({
                 <DollarSign className="w-4 h-4" />
                 <span>Pricing</span>
               </button>
+              <button
+                onClick={() => onNavigate('blog')}
+                className={`flex items-center space-x-2 text-sm font-bold tracking-widest uppercase transition-all ${currentPage === 'blog' ? 'text-[#14b8a6]' : 'text-[var(--text-secondary)] hover:text-[#14b8a6]'
+                  }`}
+              >
+                <FileText className="w-4 h-4" />
+                <span>Blog</span>
+              </button>
             </div>
 
             <div className="hidden md:flex items-center space-x-6">
@@ -165,6 +173,9 @@ export default function Navigation({
               </button>
               <button onClick={() => onNavigate('pricing')} className="block w-full text-left text-lg font-bold text-[var(--text-secondary)] hover:text-[#14b8a6]">
                 Pricing
+              </button>
+              <button onClick={() => onNavigate('blog')} className="block w-full text-left text-lg font-bold text-[var(--text-secondary)] hover:text-[#14b8a6]">
+                Blog
               </button>
               <div className="border-t border-[var(--border-color)] pt-6 space-y-4">
                 {isLoggedIn ? (

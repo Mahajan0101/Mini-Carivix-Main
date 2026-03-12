@@ -3,8 +3,11 @@ import { userService } from './userService';
 
 export interface User {
     id: string;
+    firstName: string;
+    lastName: string;
     name: string;
     email: string;
+    phone: string;
     password?: string;
     joinedDate: string;
     company?: string;
@@ -13,16 +16,21 @@ export interface User {
         lat: number;
         lng: number;
     };
+    avatar?: string;
 }
 
 export const authService = {
-    signup: async (name: string, email: string, password: string, location?: { lat: number; lng: number }): Promise<User> => {
+    signup: async (firstName: string, lastName: string, email: string, phone: string, password: string, location?: { lat: number; lng: number }): Promise<User> => {
         const { data, error } = await supabase.auth.signUp({
             email,
             password,
+            phone,
             options: {
                 data: {
-                    name,
+                    first_name: firstName,
+                    last_name: lastName,
+                    name: `${firstName} ${lastName}`,
+                    phone: phone,
                     company: 'Acme Corporation', // Default
                     title: 'Data Analyst', // Default
                     location: location
@@ -40,8 +48,11 @@ export const authService = {
 
         return {
             id: data.user.id,
-            name: data.user.user_metadata.name || name,
+            firstName: data.user.user_metadata.first_name || firstName,
+            lastName: data.user.user_metadata.last_name || lastName,
+            name: data.user.user_metadata.name || `${firstName} ${lastName}`,
             email: data.user.email || email,
+            phone: data.user.user_metadata.phone || phone,
             joinedDate: data.user.created_at,
             company: data.user.user_metadata.company,
             title: data.user.user_metadata.title,
@@ -70,12 +81,16 @@ export const authService = {
 
         return {
             id: data.user.id,
+            firstName: data.user.user_metadata.first_name || '',
+            lastName: data.user.user_metadata.last_name || '',
             name: data.user.user_metadata.name || 'User',
             email: data.user.email || email,
+            phone: data.user.user_metadata.phone || '',
             joinedDate: data.user.created_at,
             company: data.user.user_metadata.company,
             title: data.user.user_metadata.title,
-            location: location || data.user.user_metadata.location
+            location: location || data.user.user_metadata.location,
+            avatar: data.user.user_metadata.avatar
         };
     },
 
@@ -92,24 +107,30 @@ export const authService = {
         const user = session.user;
         return {
             id: user.id,
+            firstName: user.user_metadata.first_name || '',
+            lastName: user.user_metadata.last_name || '',
             name: user.user_metadata.name || 'User',
             email: user.email || '',
+            phone: user.user_metadata.phone || '',
             joinedDate: user.created_at,
-            company: user.user_metadata.company,
             title: user.user_metadata.title,
             location: user.user_metadata.location,
+            avatar: user.user_metadata.avatar
         };
     },
 
     updateProfile: async (updates: Partial<User>): Promise<User> => {
         const { data, error } = await supabase.auth.updateUser({
             data: {
+                first_name: updates.firstName,
+                last_name: updates.lastName,
                 name: updates.name,
+                phone: updates.phone,
                 company: updates.company,
                 title: updates.title,
-                location: updates.location
-            },
-            email: updates.email
+                location: updates.location,
+                avatar: updates.avatar
+            }
         });
 
         if (error) throw new Error(error.message);
@@ -117,8 +138,11 @@ export const authService = {
 
         return {
             id: data.user.id,
+            firstName: data.user.user_metadata.first_name || '',
+            lastName: data.user.user_metadata.last_name || '',
             name: data.user.user_metadata.name || 'User',
             email: data.user.email || '',
+            phone: data.user.user_metadata.phone || '',
             joinedDate: data.user.created_at,
             company: data.user.user_metadata.company,
             title: data.user.user_metadata.title,

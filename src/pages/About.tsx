@@ -29,8 +29,12 @@ export default function About() {
             </div>
 
             <h1 className="text-5xl md:text-7xl font-black text-[var(--text-primary)] mb-8 tracking-tighter leading-none">
-              Insight is <br />
-              <span className="bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] bg-clip-text text-transparent">Spoken, not coded.</span>
+              <span className="inline-block animate-reveal" style={{ animationDelay: '0.1s' }}>Insight&nbsp;</span>
+              <span className="inline-block animate-reveal" style={{ animationDelay: '0.2s' }}>is&nbsp;</span>
+              <br />
+              <span className="bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] bg-clip-text text-transparent animate-reveal inline-block" style={{ animationDelay: '0.4s' }}>Spoken,&nbsp;</span>
+              <span className="bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] bg-clip-text text-transparent animate-reveal inline-block" style={{ animationDelay: '0.6s' }}>not&nbsp;</span>
+              <span className="bg-gradient-to-r from-[#14b8a6] to-[#0ea5e9] bg-clip-text text-transparent animate-reveal inline-block" style={{ animationDelay: '0.8s' }}>coded.</span>
             </h1>
 
             <p className="text-xl text-[var(--text-secondary)] leading-relaxed font-light mb-8 italic border-l-4 border-[#14b8a6] pl-6">

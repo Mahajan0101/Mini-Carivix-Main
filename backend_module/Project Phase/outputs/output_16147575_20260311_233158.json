@@ -1,0 +1,426 @@
+{
+    "intent": "Compare",
+    "entities": {
+        "columns": [
+            "gender"
+        ],
+        "aggregations": [],
+        "filters": []
+    },
+    "visualization": "Pie Chart",
+    "summary": "\ud83d\udcca COMPARISON ANALYSIS of Gender: Shows differences between categories using Pie Chart.",
+    "data": [
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 3"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Other",
+            "city_tier": "Tier 2"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Male",
+            "city_tier": "Tier 1"
+        },
+        {
+            "gender": "Female",
+            "city_tier": "Tier 2"
+        }
+    ],
+    "data_info": {
+        "total_rows": 11764,
+        "displayed_rows": 100,
+        "columns": [
+            "gender",
+            "city_tier"
+        ]
+    },
+    "query": "Show a pie chart for the gender distribution of our users",
+    "timestamp": "2026-03-11T23:31:58.518368",
+    "visualization_file": "d:\\Project Phase 5 (3)\\Project Phase 5\\Project Phase\\outputs\\visualization_20260311_233158.png",
+    "visualization_base64": "iVBORw0KGgoAAAANSUhEUgAAAjcAAAJOCAYAAABLBSanAAAAOXRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjguMiwg..."
+}
